@@ -48,6 +48,8 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install pytest
+      - name: Get GitHub Runner Public IP
+        run: curl -fsS https://api.ipify.org
 
       - name: Run Tests
         run: |
