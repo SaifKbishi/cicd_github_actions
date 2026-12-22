@@ -1,13 +1,14 @@
 Build the image:
 	docker build -t 19820401/cicd_github_actions:v1.01 .
 Run:
-	docker run -d --pull=always --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:latestv1.01
+	docker run -d --pull=always --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:v1.01
 docker push 19820401/cicd_github_actions:v1.01
 
 
 docker pull 19820401/cicd_github_actions:v1.01
 
 docker run -d --pull=always --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:latest
+docker run -d --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:v1.01
 curl localhost:5000/canada
 
 
