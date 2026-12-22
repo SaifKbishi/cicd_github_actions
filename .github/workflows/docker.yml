@@ -93,7 +93,7 @@ jobs:
               --name cicd_github_actions \
               -p 5000:5000 \
               --restart unless-stopped \
-              19820401/cicd_github_actions:latest
+              19820401/cicd_github_actions:v1.01
 
           
   healthcheck:
