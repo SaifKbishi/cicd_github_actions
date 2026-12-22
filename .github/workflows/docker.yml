@@ -48,6 +48,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install pytest
+
       - name: Get GitHub Runner Public IP
         run: curl -fsS https://api.ipify.org
 
@@ -84,7 +85,7 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
 
           script: |
-            docker pull 19820401/cicd_github_actions:latest
+            docker pull 19820401/cicd_github_actions:v1.01
 
             docker rm -f cicd_github_actions || true
 
