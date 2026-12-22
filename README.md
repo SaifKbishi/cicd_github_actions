@@ -1,9 +1,12 @@
-docker run -d --name flask-app -p 5000:5000 19820401/cicd_github_actions:latest
+docker pull 19820401/cicd_github_actions:latest
+
+docker run -d --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:latest
+curl localhost:5000/canada
 
 
-git add .
-git commit -m "test automated CI/CD deployment"
-git push origin main
+git add . \n
+git commit -m "test automated CI/CD deployment" \n
+git push origin main \n
 
 ############################################
 Architecture

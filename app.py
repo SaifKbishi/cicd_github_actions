@@ -6,15 +6,15 @@ app = Flask(__name__)
 def hello():
     return "Hello, World!"
 
-@app.route('/holand', methods=['GET'])
-def holand():
-    print("hello Holand")
-    return "Hello, Holand!"
+@app.route('/holland', methods=['GET'])
+def holland():
+    print("hello Holland")
+    return "Hello, Holland!\n\nHolland is a region in the Netherlands, known for its windmills, tulips, and canals.\n\n"
 
 @app.route('/canada', methods=['GET'])
 def canada():
     print("hello world 02")
-    return "Hello, Canada!"
+    return "Hello, Canada!\n\n"
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
