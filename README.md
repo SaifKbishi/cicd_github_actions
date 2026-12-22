@@ -1,12 +1,19 @@
-docker pull 19820401/cicd_github_actions:latest
+Build the image:
+	docker build -t 19820401/cicd_github_actions:v1.01 .
+Run:
+	docker run -d --pull=always --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:latestv1.01
+docker push 19820401/cicd_github_actions:v1.01
 
-docker run -d --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:latest
+
+docker pull 19820401/cicd_github_actions:v1.01
+
+docker run -d --pull=always --name cicd_github_actions -p 5000:5000 19820401/cicd_github_actions:latest
 curl localhost:5000/canada
 
 
-git add . \n
-git commit -m "test automated CI/CD deployment" \n
-git push origin main \n
+git add . 
+git commit -m "test automated CI/CD deployment"
+git push origin main 
 
 ############################################
 Architecture
