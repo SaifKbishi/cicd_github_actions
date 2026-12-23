@@ -112,3 +112,4 @@ jobs:
           sleep 10
 
           curl http://${{ secrets.SERVER_HOST }}:5000/canada
+          
