@@ -206,26 +206,3 @@ Read [the project article](Flask_CICD_Project_Article.md) for the step-by-step w
 ## Acknowledgments
 
 Inspired by [From Flask app to CI/CD pipeline with GitHub Actions & Docker Hub](https://dev.to/adeleke123/from-flask-app-to-cicd-pipeline-with-github-actions-docker-hub-aoa). Extended as a hands-on project to include automated testing, EC2 deployment, authentication, and automated health verification.
-
-
-############################################
-Architecture
-Flask App
-     ↓
-GitHub
-     ↓
-GitHub Actions
-     ↓
-Pytest
-     ↓
-Docker Build
-     ↓
-Docker Hub
-     ↓
-AWS EC2
-     ↓
-Deploy Container
-     ↓
-Health Check
-
-############################################
