@@ -16,6 +16,10 @@ def canada():
     print("hello world 02")
     return "Hello, Canada!"
 
+@app.route('/israel', methods=['GET'])
+def israel():
+    return "Hello, Israel!"
+
 @app.route("/health")
 def health():
     return {"status": "healthy"}, 200
