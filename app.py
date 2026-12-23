@@ -9,7 +9,7 @@ def hello():
 @app.route('/holland', methods=['GET'])
 def holland():
     print("hello Holland")
-    return "Hello, Holland!\n\nHolland is a region in the Netherlands, known for its windmills, tulips, and canals.\n\n"
+    return "Hello, Holland!\n\n </br> Holland is a region in the Netherlands, known for its windmills, tulips, and canals.\n\n"
 
 @app.route('/canada', methods=['GET'])
 def canada():
