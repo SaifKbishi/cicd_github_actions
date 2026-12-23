@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+gha_cicd*
+github_actions_ec2*
