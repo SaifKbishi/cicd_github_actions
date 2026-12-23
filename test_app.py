@@ -18,7 +18,7 @@ def test_holland_route(client, capsys):
     assert response.status_code == 200
 
     # 3. Verify the returned response body (decode bytes to string)
-    assert response.get_data(as_text=True) == "Hello, Holland!\n\nHolland is a region in the Netherlands, known for its windmills, tulips, and canals.\n\n"
+    assert response.get_data(as_text=True) == "Hello, Holland!\n\n </br> Holland is a region in the Netherlands, known for its windmills, tulips, and canals.\n\n"
 
     # 4. (Optional) Verify the print output using pytest's built-in capsys fixture
     captured = capsys.readouterr()
