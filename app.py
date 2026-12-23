@@ -18,7 +18,7 @@ def canada():
 
 @app.route('/israel', methods=['GET'])
 def israel():
-    return "Hello, Israel!"
+    return "Hello, Israel!\n\n </br> Israel is a country in the Middle East, known for its rich history and culture.\n\n"
 
 @app.route("/health")
 def health():
