@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask
 
 app = Flask(__name__)
@@ -19,6 +21,12 @@ def canada():
 @app.route('/israel', methods=['GET'])
 def israel():
     return "Hello, Israel!\n\n </br> Israel is a country in the Middle East, known for its rich history and culture.\n\n"
+
+@app.route('/version', methods=['GET'])
+def version():
+    version = os.getenv("APP_VERSION")
+    print(version)
+    return f"Version: {version}!"
 
 @app.route("/health")
 def health():

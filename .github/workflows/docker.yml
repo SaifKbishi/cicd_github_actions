@@ -3,10 +3,12 @@ name: Docker and Push Docker image to docker hub
 on:
   push:
     branches:
-      - main
+      #- main
+      - rollback
   pull_request:
     branches:
-      - main
+      #- main
+      - rollback
 
 jobs:
   build:

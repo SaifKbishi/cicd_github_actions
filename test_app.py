@@ -21,7 +21,20 @@ def test_health():
         # Assert that the response JSON matches the expected output
         assert response.get_json() == {"status": "healthy"}
 
+def test_version(monkeypatch):
+    # Create a test client using the Flask application configured for testing
+    with app.test_client() as client:
+        expected_version = "test-sha-123"
+        monkeypatch.setenv("APP_VERSION", expected_version)
+        # Send a GET request to the /version endpoint
+        response = client.get("/version")
 
+        # Assert that the response status code is 200 (OK)
+        assert response.status_code == 200
+
+        # Assert that the response JSON matches the expected output
+        assert response.get_data(as_text=True) == f"Version: {expected_version}!"
+        
 
 def test_holland_route(client, capsys):
     # 1. Simulate a GET request to /holland
