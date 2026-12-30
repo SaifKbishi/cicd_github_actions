@@ -37,7 +37,7 @@ jobs:
           push: true
           #tags: 19820401/cicd_github_actions:latest
           #tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:v1.01
-          tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:${{ github.sha }}
+          tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:$IMAGE_TAG
 
   test:
     runs-on: ubuntu-latest
