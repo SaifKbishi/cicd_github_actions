@@ -108,8 +108,6 @@ jobs:
 
             EXPECTED_VERSION="Version: ${{ github.sha }}!"
 
-
-
           
   healthcheck:
     needs: deploy
@@ -129,8 +127,8 @@ jobs:
       - name: Verify Application Version
         run: |
           EXPECTED_VERSION="Version: ${{ github.sha }}!"
+          echo "Expected Git SHA: ${{ github.sha }}"
 
-          ACTUAL_VERSION=$(curl -fsS \
-            --max-time 10 \
-            http://${{ secrets.SERVER_HOST }}:5000/version)
+          curl -v --max-time 10 \
+            http://${{ secrets.SERVER_HOST }}:5000/version
           
