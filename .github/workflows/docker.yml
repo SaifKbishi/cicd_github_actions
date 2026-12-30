@@ -10,6 +10,9 @@ on:
       #- main
       - rollback
 
+env:
+  IMAGE_TAG: ${{ github.sha }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,7 +36,8 @@ jobs:
           context: .
           push: true
           #tags: 19820401/cicd_github_actions:latest
-          tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:v1.01
+          #tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:v1.01
+          tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:${IMAGE_TAG}
 
   test:
     runs-on: ubuntu-latest
@@ -92,7 +96,7 @@ jobs:
             hostname
             docker ps -a
 
-            docker pull 19820401/cicd_github_actions:v1.01
+            docker pull 19820401/cicd_github_actions:${IMAGE_TAG}
 
             docker rm -f cicd_github_actions || true
 
@@ -100,7 +104,11 @@ jobs:
               --name cicd_github_actions \
               -p 5000:5000 \
               --restart unless-stopped \
-              19820401/cicd_github_actions:v1.01
+              19820401/cicd_github_actions:${IMAGE_TAG}
+            
+            EXPECTED_VERSION="Version: ${{ github.sha }}!"
+
+
 
           
   healthcheck:
@@ -111,7 +119,18 @@ jobs:
     steps:
       - name: Verify Application
         run: |
-          sleep 10
+          curl --fail --silent --show-error \
+            --retry 10 \
+            --retry-delay 5 \
+            --retry-connrefused \
+            --max-time 10 \
+            http://${{ secrets.SERVER_HOST }}:5000/health
 
-          curl http://${{ secrets.SERVER_HOST }}:5000/canada
+      - name: Verify Application Version
+        run: |
+          EXPECTED_VERSION="Version: ${{ github.sha }}!"
+
+          ACTUAL_VERSION=$(curl -fsS \
+            --max-time 10 \
+            http://${{ secrets.SERVER_HOST }}:5000/version)
           
