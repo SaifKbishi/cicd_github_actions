@@ -38,6 +38,8 @@ jobs:
           #tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:latest
           #tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:v1.01
           tags: ${{ secrets.DOCKERUSERNAME }}/cicd_github_actions:${{ github.sha }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
 
   test:
     runs-on: ubuntu-latest

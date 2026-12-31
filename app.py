@@ -25,7 +25,6 @@ def israel():
 @app.route('/version', methods=['GET'])
 def version():
     version = os.getenv("APP_VERSION")
-    print(version)
     return f"Version: {version}!"
 
 @app.route("/health")
